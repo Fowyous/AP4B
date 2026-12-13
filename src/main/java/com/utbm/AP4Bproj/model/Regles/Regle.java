@@ -1,4 +1,8 @@
 package com.utbm.AP4Bproj.model.Regles;
+
+import com.utbm.AP4Bproj.model.Coup;
+import com.utbm.AP4Bproj.model.Jeux;
+
 /**
  * Une regle du jeux 
  */
