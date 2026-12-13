@@ -1,10 +1,11 @@
 package com.utbm.AP4Bproj.model;
 
 public enum Type {
-	Etudiant,
-	Prof,
-	Entreprise,
-	Chercheur,
-	Securite,
-	AgentEntretien
+	ETUDIANT,
+	PROF,
+	ENTREPRISE,
+	CHERCHEUR,
+	SECURITE,
+	AGENTENTRETIEN,
+	DIRECTION
 }
