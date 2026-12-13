@@ -36,6 +36,6 @@ public class Coup {
 		return chemin;
 	}
 	public ArrayList<Type> getCartesBadges() {
-		return cartesbadges;
+		return cartesBadges;
 	}
 }
