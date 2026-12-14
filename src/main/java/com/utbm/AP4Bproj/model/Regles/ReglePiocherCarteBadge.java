@@ -26,4 +26,8 @@ public class ReglePiocherCarteBadge implements Regle {
 		return true;
 	}
 
+	@Override
+	public void appliquer(Jeux jeux, Coup coup) {
+		//TODO: implementer après implementation des autres classes.
+	}
 }

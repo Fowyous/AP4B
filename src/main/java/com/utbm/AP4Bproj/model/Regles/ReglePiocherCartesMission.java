@@ -1,8 +1,11 @@
 package com.utbm.AP4Bproj.model.Regles;
 
+import java.util.List;
+
 import com.utbm.AP4Bproj.model.Action;
 import com.utbm.AP4Bproj.model.Coup;
 import com.utbm.AP4Bproj.model.Jeux;
+import com.utbm.AP4Bproj.model.Mission;
 
 public class ReglePiocherCartesMission implements Regle {
 
@@ -20,8 +23,16 @@ public class ReglePiocherCartesMission implements Regle {
 	public boolean valider(Jeux jeux, Coup coup) {
 		if(jeux.Acommence() && coup.getJoueur() != jeux.getJoueurEnCours())
 			return false;
-		//TODO: completer verification si les cartes dans le coup sont les memes que dans les cartes dans Joueur::cartesAChoisir et avancer un tour(a completer aussi dans les autres regle)
-		return true;
+		List<Mission> cartesChoisi = coup.getCartesMission();
+		List<Mission> cartesAChoisir = coup.getJoueur().getCartesAChoisir();
+		if (cartesChoisi.size() > 2 || cartesChoisi.size() < 1)
+			return false;
+		return cartesAChoisir.containsAll(cartesChoisi);
+		
 	}
 
+	@Override
+	public void appliquer(Jeux jeux, Coup coup) {
+		//TODO: implementer après implementation des autres classes.
+	}
 }

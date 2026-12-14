@@ -23,4 +23,10 @@ public interface Regle {
 	 */
 	public boolean valider(Jeux jeux, Coup coup);
 	
+	/**
+	 * applique un coup sur un jeux
+	 * @param jeux 
+	 * @param coup le coup qu'on veut appliquer
+	 */
+	public void appliquer(Jeux jeux, Coup coup);
 }

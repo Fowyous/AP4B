@@ -49,4 +49,9 @@ public class RegleCreerRoute implements Regle{
 			return true;
 		return false;
 	}
+	
+	@Override
+	public void appliquer(Jeux jeux, Coup coup) {
+		//TODO: implementer après implementation des autres classes.
+	}
 }

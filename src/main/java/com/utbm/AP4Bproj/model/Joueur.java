@@ -13,7 +13,7 @@ public class Joueur {
 	protected void mettreCartesAChoisir(List<Mission> cartesAChoisir) {
 		this.cartesAChoisir = cartesAChoisir;
 	}
-	protected List<Mission> getCartesAChoisir(){
+	public List<Mission> getCartesAChoisir(){
 		return cartesAChoisir;
 	}
 	//TODO: implementer tout
