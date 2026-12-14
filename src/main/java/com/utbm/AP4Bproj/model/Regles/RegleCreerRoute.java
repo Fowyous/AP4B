@@ -11,6 +11,7 @@ import com.utbm.AP4Bproj.model.Jeux;
 import com.utbm.AP4Bproj.model.Type;
 
 public class RegleCreerRoute implements Regle{
+	@Override
 	public boolean applicable(Jeux jeux, Coup coup) {
 		if (coup.getTypeCoup() != Action.CREERROUTE) {
 			return false;
@@ -40,6 +41,7 @@ public class RegleCreerRoute implements Regle{
 		return false;
 		
 	}
+	@Override
 	public boolean valider(Jeux jeux, Coup coup) {
 		Chemin chemin = coup.getChemin();
 		List<List<Type>> cartesPossibles = chemin.cartesBadgesPossibles();

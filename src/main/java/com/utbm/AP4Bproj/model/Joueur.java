@@ -3,9 +3,19 @@
  */
 package com.utbm.AP4Bproj.model;
 
+import java.util.List;
+
 /**
  * 
  */
 public class Joueur {
+	List<Mission> cartesAChoisir;//c'est pas les cartes missions du joueur mais les cartes que le joueur doit choisir parmi eux pour les ajouter a ces cartes
+	protected void mettreCartesAChoisir(List<Mission> cartesAChoisir) {
+		this.cartesAChoisir = cartesAChoisir;
+	}
+	protected List<Mission> getCartesAChoisir(){
+		return cartesAChoisir;
+	}
+	//TODO: implementer tout
 	
 }

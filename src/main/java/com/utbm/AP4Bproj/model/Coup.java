@@ -38,4 +38,10 @@ public class Coup {
 	public ArrayList<Type> getCartesBadges() {
 		return cartesBadges;
 	}
+	public Joueur getJoueur() {
+		return joueur;
+	}
+	public ArrayList<Mission> getCartesMission(){
+		return cartesMission;
+	}
 }
