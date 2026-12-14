@@ -4,12 +4,15 @@
 package com.utbm.AP4Bproj.model;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
+import java.util.Set;
 /**
  * 
  */
 public class Jeux {
 	ArrayList<Joueur> joueurs;
 	int indexJoueur;//L'index du joueur qui est en train de jouer.
+	Set<Joueur> joueursSansMission;// Un set contenant tout les joueurs qui n'ont pas encore choisit leurs mission avant le depart du jeux.
 	Deque<Type>   cartesBadges;
 	Deque<Mission> cartesMissions;
 	boolean jeuxACommence;
@@ -44,11 +47,30 @@ public class Jeux {
 		joueur.mettreCartesAChoisir(toReturn);
 		return toReturn;
 	}
-	void prochainJoueur() {
+	public void prochainJoueur() {
 		indexJoueur = (indexJoueur + 1) % joueurs.size();
 	}
 	public Joueur getJoueurEnCours() {
 		return joueurs.get(indexJoueur);
+	}
+	
+	/**
+	 * On verifie si un joueur a choisi sa mission avant le depart du jeux. Le jeux commence après que tout le monde ont choisit leurs missions.
+	 * @param joueur
+	 * @return true si le joueur a choisi sa liste de mission.
+	 */
+	public boolean aChoisitMission(Joueur joueur) {
+		return !joueursSansMission.contains(joueur);
+	}
+	/**
+	 * Enlever le joueur du joueurs sans mission si le jeux n'a pas commencé. Si il n'y a plus de joueurs sans mission le jeux commence. 
+	 * @param joueur
+	 */
+	public void choisitMissionAvantDebut(Joueur joueur) {
+		joueursSansMission.remove(joueur);
+		if (joueursSansMission.isEmpty()) {
+			jeuxACommence = true;
+		}
 	}
 	/**
 	 * verifie si le jeux a commencé ou on est encore en choix de cartes missions,
@@ -57,5 +79,17 @@ public class Jeux {
 	 */
 	public boolean Acommence() {
 		return jeuxACommence;
+	}
+	
+	/**
+	 * remettre des cartes missions au dos d'une pile après qu'un joueur a choisi ses cartes
+	 * 
+	 * @param aRemettre
+	 */
+	public void retournerMissionAPile(List<Mission> aRemettre) {
+		for(Mission carte : aRemettre) {
+			cartesMissions.addLast(carte);
+
+		}
 	}
 }

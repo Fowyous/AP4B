@@ -25,7 +25,7 @@ public class ReglePiocherCartesMission implements Regle {
 			return false;
 		List<Mission> cartesChoisi = coup.getCartesMission();
 		List<Mission> cartesAChoisir = coup.getJoueur().getCartesAChoisir();
-		if (cartesChoisi.size() > 2 || cartesChoisi.size() < 1)
+		if (cartesChoisi.size() > 2 || cartesChoisi.size() < 1 || jeux.aChoisitMission(coup.getJoueur()))
 			return false;
 		return cartesAChoisir.containsAll(cartesChoisi);
 		
@@ -33,6 +33,19 @@ public class ReglePiocherCartesMission implements Regle {
 
 	@Override
 	public void appliquer(Jeux jeux, Coup coup) {
-		//TODO: implementer après implementation des autres classes.
+		List<Mission> cartesAChoisir = coup.getJoueur().getCartesAChoisir();
+		List<Mission> cartesChoisi = coup.getCartesMission();
+		for (Mission carteMission : cartesChoisi) {
+			//TODO:decommenter après implementation
+			//Joueur.ajouterCarteMission(carteMission);
+		}
+		cartesAChoisir.removeAll(cartesChoisi);
+		jeux.retournerMissionAPile(cartesAChoisir);
+		
+		if(jeux.Acommence())
+			jeux.prochainJoueur();
+		else {
+			jeux.choisitMissionAvantDebut(coup.getJoueur());
+		}
 	}
 }
