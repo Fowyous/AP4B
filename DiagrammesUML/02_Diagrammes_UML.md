@@ -1,8 +1,9 @@
-[ Precedent : Rapport de Conception](01_Rapport_Conception.md) | [Sommaire](../README.md) | [Suivant : Checklist & Ameliorations ](03_Points_A_Discuter.md)
 
 ---
 
 # Diagrammes UML — Les Aventuriers de l'UTBM
+
+> **Astuce VS Code :** Ouvre l'apercu Markdown (`Ctrl + Shift + V` ou icone *Open Preview to the Side* en haut a droite) pour visualiser les 4 diagrammes avec l'extension **Mermaid Preview** et les exporter directement en **PNG / SVG** pour ton rapport PDF.
 
 ---
 
@@ -46,60 +47,41 @@ flowchart LR
 
 ```mermaid
 classDiagram
-    class Role {
+    class Type {
         <<enumeration>>
         ETUDIANT
+        PROF
+        ENTREPRISE
         CHERCHEUR
         SECURITE
-        NETTOYAGE
-        PROFESSEUR
-        ENTREPRISE
-        -String formePion
-        -String couleurHex
-        +getFormePion() String
-        +getCouleurHex() String
+        AGENTENTRETIEN
+        DIRECTION
     }
 
-    class TypeBadge {
+    class Action {
         <<enumeration>>
-        ETUDIANT
-        CHERCHEUR
-        SECURITE
-        NETTOYAGE
-        PROFESSEUR
-        ENTREPRISE
-        DIRECTEUR
-        NEUTRE
-        +depuisRole(role: Role) TypeBadge
-    }
-
-    class EtatPartie {
-        <<enumeration>>
-        INITIALISATION
-        ATTENTE_ACTION
-        PIOCHE_SECOND_BADGE
-        DERNIER_TOUR
-        TERMINE
-    }
-
-    class CarteBadge {
-        -TypeBadge type
-        +getType() TypeBadge
-        +estJoker() boolean
+        TIRERCARTE
+        CREERROUTE
+        TIRERMISSION
     }
 
     class PointAcces {
-        -String code
-        -String nom
         -int x
         -int y
+        -String code
+        -String nom
+        +getX() int
+        +getY() int
+        +getCode() String
+        +getNom() String
     }
 
     class Chemin {
-        -int id
-        -int nbBadge
-        -TypeBadge typeRequis
+        -List~PointAcces~ points
+        -int nbBadges
+        -Type typeBadge
         -Joueur proprietaire
+        +cartesBadgesPossibles() List~List~Type~~
         +estLibre() boolean
         +getPoints() int
     }
@@ -107,115 +89,152 @@ classDiagram
     class Mission {
         -PointAcces depart
         -PointAcces arrivee
+        -String description
         -int points
         -boolean completee
-    }
-
-    class Pioche~T~ {
-        -Deque~T~ paquet
-        -List~T~ defausse
-        +piocher() T
-        +defausser(element: T) void
-        +remettreSousPaquet(element: T) void
-        +melanger() void
+        +getDepart() PointAcces
+        +getArrivee() PointAcces
+        +getDescription() String
+        +getPoints() int
     }
 
     class Joueur {
+        -int id
         -String nom
-        -Role role
+        -Type role
+        -boolean estAdmin
         -int pionsRestants
         -int score
-        -List~CarteBadge~ mainBadges
-        -List~Mission~ missions
-        +ajouterBadge(c: CarteBadge) void
-        +retirerBadges(cartes: List~CarteBadge~) void
-        +retirerPions(nb: int) void
-        +ajouterPoints(pts: int) void
+        -List~Type~ cartesBadges
+        -List~Mission~ cartesMissions
+        -List~Mission~ cartesAChoisir
+        +getId() int
+        +isEstAdmin() boolean
+        +mettreCartesAChoisir(cartes: List~Mission~) void
+        +getCartesAChoisir() List~Mission~
+        +enleverCartesAchoisir() void
+        +ajouterCarteMission(m: Mission) void
     }
 
     class Plateau {
-        -Map~String, PointAcces~ pointsAcces
+        -List~PointAcces~ pointsAcces
         -List~Chemin~ chemins
-        +sontRelies(j: Joueur, pa1: PointAcces, pa2: PointAcces) boolean
         +initialiserCampusBelfort() void
+        +sontRelies(j: Joueur, pa1: PointAcces, pa2: PointAcces) boolean
     }
 
-    class Partie {
-        -List~Joueur~ joueurs
-        -int indexJoueurActif
-        -EtatPartie etat
-        -List~CarteBadge~ badgesVisibles
-        -int piochesBadgesCeTour
-        -Joueur joueurDeclencheurFin
-        +jouerCoup(coup: Coup) boolean
-        +passerAuJoueurSuivant() void
+    class Jeux {
+        -String codePartie
+        -ArrayList~Joueur~ joueurs
+        -int indexJoueur
+        -Set~Joueur~ joueursSansMission
+        -Deque~Type~ cartesBadges
+        -Deque~Mission~ cartesMissions
+        -List~Type~ badgesVisibles
+        -boolean jeuxACommence
+        -Plateau plateau
+        +obtenirCartesAChoisir(j: Joueur) ArrayList~Mission~
+        +prochainJoueur() void
+        +getJoueurEnCours() Joueur
+        +aChoisitMission(j: Joueur) boolean
+        +choisitMissionAvantDebut(j: Joueur) void
+        +Acommence() boolean
+        +retournerMissionAPile(aRemettre: List~Mission~) void
         +calculerScoresFinaux() void
     }
 
     class Coup {
-        <<abstract>>
-        #Joueur joueur
-        +executer(partie: Partie)* void
-    }
-
-    class CoupConstruireChemin {
+        -Joueur joueur
+        -ArrayList~Type~ cartesBadges
+        -ArrayList~Mission~ cartesMission
+        -Action typeCoup
         -Chemin chemin
-        -List~CarteBadge~ cartesUtilisees
-        +executer(partie: Partie) void
+        +tirerCarteBadge(j: Joueur, cartes: ArrayList~Type~) void
+        +tirerCartesMission(j: Joueur, missions: ArrayList~Mission~) void
+        +creerRoute(j: Joueur, c: Chemin, cartes: ArrayList~Type~) void
+        +getTypeCoup() Action
+        +getChemin() Chemin
+        +getCartesBadges() ArrayList~Type~
+        +getJoueur() Joueur
+        +getCartesMission() ArrayList~Mission~
     }
 
-    class CoupPiocherBadge {
-        -boolean depuisVisible
-        -int indexVisible
-        +executer(partie: Partie) void
-    }
-
-    class CoupPiocherMission {
-        -List~Mission~ missionsTirees
-        -List~Mission~ missionsGardees
-        +executer(partie: Partie) void
+    class EnginDesRegles {
+        -ArrayList~Regle~ regles
+        +traiterCoup(jeux: Jeux, coup: Coup) boolean
     }
 
     class Regle {
         <<interface>>
-        +valider(coup: Coup, partie: Partie) boolean
-        +getMessageErreur() String
+        +applicable(jeux: Jeux, coup: Coup) boolean
+        +valider(jeux: Jeux, coup: Coup) boolean
+        +appliquer(jeux: Jeux, coup: Coup) void
     }
 
-    class MoteurRegles {
-        -List~Regle~ regles
-        -String dernierMessageErreur
-        +validerCoup(coup: Coup, partie: Partie) boolean
+    class RegleCreerRoute {
+        +applicable(jeux: Jeux, coup: Coup) boolean
+        +valider(jeux: Jeux, coup: Coup) boolean
+        +appliquer(jeux: Jeux, coup: Coup) void
     }
 
-    Partie "1" *-- "1" Plateau
-    Partie "1" *-- "2..6" Joueur
-    Partie "1" *-- "1" MoteurRegles
-    Partie "1" *-- "1" Pioche : piocheBadges
-    Partie "1" *-- "1" Pioche : piocheMissions
-    Partie --> "1" EtatPartie
+    class ReglePiocherCarteBadge {
+        +applicable(jeux: Jeux, coup: Coup) boolean
+        +valider(jeux: Jeux, coup: Coup) boolean
+        +appliquer(jeux: Jeux, coup: Coup) void
+    }
+
+    class ReglePiocherCartesMission {
+        +applicable(jeux: Jeux, coup: Coup) boolean
+        +valider(jeux: Jeux, coup: Coup) boolean
+        +appliquer(jeux: Jeux, coup: Coup) void
+    }
+
+    class Serveur {
+        -int port
+        -Jeux jeux
+        -List~Socket~ clients
+        +envoyerEtat(jeux: Jeux) void
+        -recevoirEtat(jeux: Jeux) void
+        -ecouterClient(joueur: Joueur) void
+    }
+
+    class GestionnaireSauvegarde {
+        -Path dossierSauvegarde
+        +definirDossier(chemin: Path) void
+        +sauvegarderJeux(jeux: Jeux, nomFichier: String) void
+        +listerPartiesSauvegardees() List~String~
+        +chargerJeux(nomFichier: String) Jeux
+    }
+
+    Jeux "1" *-- "1" Plateau
+    Jeux "1" *-- "2..6" Joueur
+    Jeux "1" o-- "*" Mission : cartesMissions
+    Jeux "1" o-- "*" Type : cartesBadges
 
     Plateau "1" *-- "*" PointAcces
     Plateau "1" *-- "*" Chemin
-    Chemin "*" --> "1" PointAcces : pa1
-    Chemin "*" --> "1" PointAcces : pa2
+    Chemin "1" *-- "2" PointAcces : points
     Chemin "0..*" --> "0..1" Joueur : proprietaire
+    Chemin --> "0..1" Type : typeBadge
 
-    Joueur --> "1" Role
-    Joueur "1" o-- "*" CarteBadge
-    Joueur "1" o-- "*" Mission
-    CarteBadge --> "1" TypeBadge
-    Chemin --> "1" TypeBadge
+    Joueur --> "1" Type : role
+    Joueur "1" o-- "*" Type : cartesBadges
+    Joueur "1" o-- "*" Mission : cartesMissions
 
-    MoteurRegles "1" o-- "*" Regle
-    Regle <|.. RegleConstruireChemin
-    Regle <|.. ReglePiocherBadge
-    Regle <|.. ReglePiocherMission
-
-    Coup <|-- CoupConstruireChemin
-    Coup <|-- CoupPiocherBadge
-    Coup <|-- CoupPiocherMission
     Coup --> "1" Joueur
+    Coup --> "1" Action : typeCoup
+    Coup --> "0..1" Chemin
+
+    EnginDesRegles "1" o-- "*" Regle
+    Regle <|.. RegleCreerRoute
+    Regle <|.. ReglePiocherCarteBadge
+    Regle <|.. ReglePiocherCartesMission
+    EnginDesRegles ..> Jeux
+    EnginDesRegles ..> Coup
+
+    Serveur "1" --> "1" Jeux
+    Serveur "1" --> "1" EnginDesRegles
+    GestionnaireSauvegarde ..> Jeux
 ```
 
 ---
@@ -264,46 +283,131 @@ sequenceDiagram
 ```
 
 ---
-
-## 4. Diagramme d'etats-Transitions (Cycle de vie d'une Partie)
+## 4 . Diagramme de Sequence (Traitement d'un coup par l'engin des règles)
 
 ```mermaid
-stateDiagram-v2
-    [*] --> Initialisation
+sequenceDiagram
+    actor J as "Joueur Actif"
+    participant V as "Vue Swing"
+    participant C as "coup : Coup"
+    participant EDR as "engin : EnginDesRegles"
+    participant R as "regle : Regle"
+    participant JX as "jeux : Jeux"
 
-    state Initialisation {
-        [*] --> ChoixRoles
-        ChoixRoles --> DistributionInitiale : Tous les joueurs ont un role unique
-        DistributionInitiale --> ChoixMissionsInitiales : 4 badges + 3 missions par joueur
-        ChoixMissionsInitiales --> [*] : Au moins 2 missions conservees
-    }
+    J->>V: Choisit une action (ex. créer une route)
+    V->>C: new Coup()
+    V->>C: creerRoute(joueur, chemin, cartesBadges)
+    V->>EDR: traiterCoup(jeux, coup)
+    activate EDR
 
-    Initialisation --> AttenteAction : Demarrer partie
+    loop Pour chaque regle dans regles
+        EDR->>R: applicable(jeux, coup)
+        activate R
+        R-->>EDR: true / false
+        deactivate R
 
-    state AttenteAction {
-        [*] --> ChoixActionTour
+        opt Si applicable == true
+            EDR->>R: valider(jeux, coup)
+            activate R
+            R-->>EDR: estValide (true / false)
+            deactivate R
+        end
+    end
 
-        ChoixActionTour --> PiocheBadge1 : Action = Piocher Badge
-        PiocheBadge1 --> PiocheSecondBadge : Carte != DIRECTEUR visible
-        PiocheBadge1 --> FinDuTour : Carte == DIRECTEUR visible
-        PiocheSecondBadge --> FinDuTour : 2e carte piochee
-
-        ChoixActionTour --> ConstructionChemin : Action = Construire Chemin
-        ConstructionChemin --> FinDuTour : Coup valide par MoteurRegles
-
-        ChoixActionTour --> SelectionMissions : Action = Piocher Mission
-        SelectionMissions --> FinDuTour : Au moins 1 mission gardee
-    }
-
-    FinDuTour --> VerificationPions
-    VerificationPions --> AttenteAction : Pions > 2 et !dernierTour
-    VerificationPions --> DernierTour : Pions <= 2 (declenchement)
-    DernierTour --> DernierTour : Joueur suivant != declencheur
-    DernierTour --> CalculScoresFinaux : Le declencheur a rejoue son ultime tour
-
-    CalculScoresFinaux --> [*] : Affichage du classement final
+    alt Coup valide (estValide == true)
+        EDR->>R: appliquer(jeux, coup)
+        activate R
+        R->>J: retire cartesBadges et pions, ajoute points
+        R->>JX: met à jour le Chemin et appelle prochainJoueur()
+        deactivate R
+        EDR-->>V: true (coup appliqué)
+    else Coup invalide (estValide == false)
+        EDR-->>V: false (coup refusé)
+    end
+    deactivate EDR
 ```
+---
+## 4 . Diagramme de Sequence (Synchronisation réseau)
 
+```mermaid
+sequenceDiagram
+    actor JC as "Joueur Client"
+    participant VC as "Vue Client"
+    participant TH as "Thread : ecouterClient(joueur)"
+    participant SRV as "serveur : Serveur"
+    participant EDR as "engin : EnginDesRegles"
+    participant VA as "Vue Admin (Serveur)"
+
+    JC->>VC: Effectue une action sur le plateau
+    VC->>TH: Envoie l'objet Coup via Socket
+    activate TH
+    TH->>SRV: recevoirEtat / transmet le Coup du client
+    activate SRV
+    SRV->>EDR: traiterCoup(jeux, coup)
+    activate EDR
+    EDR-->>SRV: true (état de Jeux mis à jour)
+    deactivate EDR
+
+    par Diffusion à tous les joueurs
+        SRV->>VC: envoyerEtat(jeux)
+        VC-->>JC: Met à jour le plateau et le HUD
+    and Mise à jour côté hôte
+        SRV->>VA: envoyerEtat(jeux)
+        VA-->>VA: Met à jour le plateau et le HUD
+    end
+    deactivate SRV
+    deactivate TH
+```
 ---
 
-[Precedent : Rapport de Conception](01_Rapport_Conception.md) | [Sommaire](../README.md) | [Suivant : Checklist & Ameliorations](03_Points_A_Discuter.md)
+## 5 . Diagramme d'état-transition (Navigation écrans et Cycle de Vie de la partie)
+```mermaid
+stateDiagram-v2
+    [*] --> MenuAccueilAP4B
+
+    state MenuAccueilAP4B {
+        [*] --> ChoixMenuPrincipal
+    }
+
+    MenuAccueilAP4B --> Parametres : Clic "Paramètres"
+    state Parametres {
+        [*] --> ConfigDossierSauvegarde : Choisir emplacement dossier sauvegarde
+    }
+    Parametres --> MenuAccueilAP4B : Valider / Retour
+
+    MenuAccueilAP4B --> JeuxAReprendre : Clic "Reprendre"
+    state JeuxAReprendre {
+        [*] --> ListePartiesSauvegardees : Sélectionner jeux 1 / jeux 2
+        ListePartiesSauvegardees --> SalonReprise : Code Partie 000-000 (joueurs joignés)
+    }
+    JeuxAReprendre --> EcranDeJeu : Admin clique "Commencer"
+
+    MenuAccueilAP4B --> ChoixModePartie : Clic "Commencer"
+    ChoixModePartie --> SaisieCodePartie : Client clique "Rejoindre Partie"
+    SaisieCodePartie --> SelectionRoleClient : Code 000-000 valide
+    SelectionRoleClient --> AttenteActionAdmin : Rôle choisi
+    AttenteActionAdmin --> EcranDeJeu : Signal "Commencer" du serveur
+
+    ChoixModePartie --> SelectionRoleServeur : Serveur clique "Commencer Partie"
+    SelectionRoleServeur --> SalonAttenteServeur : Code Partie 000-000 généré
+    SalonAttenteServeur --> EcranDeJeu : Admin clique "Commencer"
+
+    state EcranDeJeu {
+        [*] --> TourDeJeu
+        TourDeJeu --> ConsultationMission : Clic sur mission P1 -> P2
+        ConsultationMission --> TourDeJeu : Clic fermer (X)
+
+        TourDeJeu --> MenuPause : Touche Echap / Menu
+        state MenuPause {
+            [*] --> VerificationAdmin
+            VerificationAdmin --> MenuAdmin : admin? == oui (Sauvegarder jeux / Quitter / Son)
+            VerificationAdmin --> MenuClient : admin? == non (Quitter / Son)
+        }
+        MenuPause --> TourDeJeu : Reprendre
+    }
+
+    EcranDeJeu --> FinDePartie : Dernier tour terminé (pions <= 2)
+    FinDePartie --> [*] : Calcul scores BFS & classement
+```
+---
+
