@@ -1,37 +1,95 @@
 package com.utbm.AP4Bproj.model;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
-public class PointsJoueur {
-	Joueur joueur;
-	int scoreFinal;
-	List<Mission> MissionAccomplis;
-	List<Mission> MissionNonAccomplis;
-	boolean aPlusGrandeRoute;//vrai si le joueur a la route la plus longue et obtient +10 dans le scoreFinal
-	int cheminMax; //Le trajet continu le plus grand crée par le joueur
-	/**
-	 * calcule les points d'un joueur a partir de l'historique des coups
-	 * ca calcule le score final(sans les 10 points ajouté pour le plus grand trajet)
-	 * construit une liste des Missions Accomplies par le joueurs et non accomplies
-	 * 
-	 * @param joueur Le joueur duquel on veut calculer ses points
-	 * @param historiqueCoups l'historique des coups qui sont reussis.
-	 */
-	PointsJoueur(Joueur joueur, List<Coup> historiqueCoups){
-		aPlusGrandeRoute = false;
-		cheminMax = 0;
-		/*for (Coup coup : historiqueCoups) {
-			if (coup.getChemin().)
-		}*/
-		//TODO:implementer après implementation des autres methodes (ex: Chemin).
-		
+/**
+ * Calcule le score detaille d'un joueur en fin de partie (chemins, bonus role, missions, plus grande route).
+ */
+public class PointsJoueur implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	private Joueur joueur;
+	private int scoreFinal;
+	private List<Mission> MissionAccomplis;
+	private List<Mission> MissionNonAccomplis;
+	private boolean aPlusGrandeRoute;
+	private int cheminMax;
+
+	public PointsJoueur(Joueur joueur, List<Coup> historiqueCoups) {
+		this.joueur = joueur;
+		this.scoreFinal = 0;
+		this.MissionAccomplis = new ArrayList<>();
+		this.MissionNonAccomplis = new ArrayList<>();
+		this.aPlusGrandeRoute = false;
+		this.cheminMax = 0;
+
+		List<Chemin> cheminsDuJoueur = new ArrayList<>();
+		if (historiqueCoups != null) {
+			for (Coup coup : historiqueCoups) {
+				if (coup.getTypeCoup() == Action.CREERROUTE
+						&& coup.getJoueur() != null
+						&& coup.getJoueur().equals(joueur)
+						&& coup.getChemin() != null) {
+					Chemin c = coup.getChemin();
+					cheminsDuJoueur.add(c);
+					scoreFinal += c.getPoints();
+					if (c.getTypeBadge() != null && c.getTypeBadge() == joueur.getRole()) {
+						scoreFinal += 1;
+					}
+				}
+			}
+		}
+
+		this.cheminMax = Plateau.calculerPlusLongTrajet(cheminsDuJoueur);
+
+		for (Mission m : joueur.getCartesMissions()) {
+			if (Plateau.sontReliesViaChemins(cheminsDuJoueur, m.getDepart(), m.getArrivee())) {
+				m.setCompletee(true);
+				MissionAccomplis.add(m);
+				scoreFinal += m.getPoints();
+			} else {
+				m.setCompletee(false);
+				MissionNonAccomplis.add(m);
+				scoreFinal -= m.getPoints();
+			}
+		}
+
+		joueur.setScore(scoreFinal);
 	}
+
+	public Joueur getJoueur() {
+		return joueur;
+	}
+
+	public int getScoreFinal() {
+		return scoreFinal;
+	}
+
+	public List<Mission> getMissionAccomplis() {
+		return MissionAccomplis;
+	}
+
+	public List<Mission> getMissionNonAccomplis() {
+		return MissionNonAccomplis;
+	}
+
+	public boolean isaPlusGrandeRoute() {
+		return aPlusGrandeRoute;
+	}
+
 	public int getCheminMax() {
 		return cheminMax;
 	}
-	public void createurPlusGrandeRoute() {
-		aPlusGrandeRoute = true;
-		scoreFinal += 10;
-	}
 
+	public void createurPlusGrandeRoute() {
+		if (!aPlusGrandeRoute) {
+			aPlusGrandeRoute = true;
+			scoreFinal += 10;
+			if (joueur != null) {
+				joueur.setScore(scoreFinal);
+			}
+		}
+	}
 }
