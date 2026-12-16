@@ -239,51 +239,9 @@ classDiagram
 
 ---
 
-## 3. Diagramme de Sequence (Construction d'un Chemin)
-
-```mermaid
-sequenceDiagram
-    actor J as "Joueur Actif"
-    participant V as "Vue (UI / Console)"
-    participant P as "partie : Partie"
-    participant MR as "moteur : MoteurRegles"
-    participant C as "coup : CoupConstruireChemin"
-    participant CH as "chemin : Chemin"
-
-    J->>V: Selectionne un chemin et ses cartes Badge
-    V->>C: « create » new CoupConstruireChemin(joueur, chemin, cartes)
-    V->>P: jouerCoup(coup)
-    activate P
-
-    P->>MR: validerCoup(coup, this)
-    activate MR
-    MR->>MR: Verifie chemin libre, pions suffisants,<br/>nombre et type des badges (+ joker DIRECTEUR)
-    MR-->>P: true / false
-    deactivate MR
-
-    alt Coup valide (true)
-        P->>C: executer(this)
-        activate C
-        C->>J: retirerBadges(cartes)
-        C->>P: defausserBadges(cartes)
-        C->>CH: setProprietaire(joueur)
-        C->>J: retirerPions(chemin.getNbBadge())
-        C->>J: ajouterPoints(chemin.getPoints() + bonusRole)
-        deactivate C
-
-        P->>P: verifierConditionFinTour()
-        P->>P: passerAuJoueurSuivant()
-        P-->>V: true (coup valide)
-        V-->>J: Met a jour le plateau et le score
-    else Coup invalide (false)
-        P-->>V: false (coup refuse)
-        V-->>J: Affiche dernierMessageErreur
-    end
-    deactivate P
-```
 
 ---
-## 4 . Diagramme de Sequence (Traitement d'un coup par l'engin des règles)
+## 3 . Diagramme de Sequence (Traitement d'un coup par l'engin des règles)
 
 ```mermaid
 sequenceDiagram
@@ -327,7 +285,7 @@ sequenceDiagram
     deactivate EDR
 ```
 ---
-## 5 . Diagramme de Sequence (Synchronisation réseau)
+## 4 . Diagramme de Sequence (Synchronisation réseau)
 
 ```mermaid
 sequenceDiagram
@@ -360,7 +318,7 @@ sequenceDiagram
 ```
 ---
 
-## 6 . Diagramme d'état-transition (Navigation écrans et Cycle de Vie de la partie)
+## 5 . Diagramme d'état-transition (Navigation écrans et Cycle de Vie de la partie)
 ```mermaid
 stateDiagram-v2
     [*] --> MenuAccueilAP4B
