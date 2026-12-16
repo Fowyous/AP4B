@@ -1,15 +1,16 @@
 # AP4B
 
 ```markdown
-# 🚂 Les Aventuriers de l'UTBM (AP4B)
+# Les Aventuriers de l'UTBM (AP4B)
 
 Adaptation numérique et multijoueur du jeu de société *Les Aventuriers du Rail*, transposée sur le campus de l'**UTBM (Belfort)** et développée en **Java** dans le cadre de l'UV **AP4B**.
+Projet développé par Mohamed Youssef KOUBAA et Guinchard Mathis
 
 > **État actuel du dépôt :** Ce dépôt contient l'intégralité du cœur applicatif (modèle du jeu, moteur de règles, architecture réseau multijoueur, système de sauvegarde/reprise) ainsi que la modélisation UML. La **Partie 5** (interface graphique **Java Swing** et branchement du point d'entrée dans `Main.java`) n'est pas encore intégrée.
 
 ---
 
-## 📋 Fonctionnalités implémentées
+## Fonctionnalités implémentées
 
 * **Modélisation du campus UTBM (`Plateau`, `PointAcces`, `Chemin`)** : graphe représentant 10 bâtiments du campus de Belfort (`ME`, `F`, `B`, `E`, `I`, `C`, `A`, `H`, `D`, `G`) reliés par des chemins colorés ou neutres, avec recherche de connectivité (BFS) et calcul du plus long trajet.
 * **Gestion de partie et des joueurs (`Jeux`, `Joueur`, `Type`, `Mission`)** :
@@ -24,7 +25,7 @@ Adaptation numérique et multijoueur du jeu de société *Les Aventuriers du Rai
 
 ---
 
-## 🏗️ Structure du dépôt
+## Structure du dépôt
 
 Le projet est configuré avec **Apache Maven** (`pom.xml`) et prêt pour **Eclipse** (`.project`, `.classpath`, `.settings/`) :
 
