@@ -27,4 +27,5 @@ public class Chemin {
 		//a implementer
 		
 	}
+	//TODO:implementer tout
 }

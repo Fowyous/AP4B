@@ -17,6 +17,7 @@ public class Jeux {
 	Deque<Mission> cartesMissions;
 	boolean jeuxACommence;
 	Plateau plateau;
+	List<Coup>historiqueJeux;//la liste des coups appliqué. A utiliser pour calculer les points
 	Jeux(){
 		joueurs = new ArrayList<>();
 		indexJoueur = 0;
@@ -90,6 +91,33 @@ public class Jeux {
 		for(Mission carte : aRemettre) {
 			cartesMissions.addLast(carte);
 
+		}
+	}
+	public List<PointsJoueur> calculerPoints() {
+		List<PointsJoueur> toReturn = new ArrayList<>();
+		for (Joueur joueur : joueurs) {
+			toReturn.add(new PointsJoueur(joueur, historiqueJeux));
+		}
+		
+		return toReturn;
+	}
+	/**
+	 * cherche le joueur qui a fait la plus grande route et l'assigne l'etiquette createur plus grande route continue
+	 * si plusieurs ont la plus grande route continue ils recoivent tous cette etiquette.
+	 * @param points les points a modifier pour donner au joueur ayant la plus grande route 10 points
+	 * 
+	 */
+	public void chercherCreateurPlusGrandeRoute(List<PointsJoueur> points) {
+		int cheminMax = 0;//le plus grand trajet
+		for (PointsJoueur point : points) {
+			if (point.getCheminMax() > cheminMax) {
+				cheminMax = point.getCheminMax();
+			}
+		}
+		for (PointsJoueur point : points) {
+			if (point.getCheminMax() == cheminMax) {
+				point.createurPlusGrandeRoute();
+			}
 		}
 	}
 }
