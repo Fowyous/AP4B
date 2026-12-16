@@ -327,7 +327,7 @@ sequenceDiagram
     deactivate EDR
 ```
 ---
-## 4 . Diagramme de Sequence (Synchronisation réseau)
+## 5 . Diagramme de Sequence (Synchronisation réseau)
 
 ```mermaid
 sequenceDiagram
@@ -360,7 +360,7 @@ sequenceDiagram
 ```
 ---
 
-## 5 . Diagramme d'état-transition (Navigation écrans et Cycle de Vie de la partie)
+## 6 . Diagramme d'état-transition (Navigation écrans et Cycle de Vie de la partie)
 ```mermaid
 stateDiagram-v2
     [*] --> MenuAccueilAP4B
