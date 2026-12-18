@@ -12,8 +12,10 @@
 ```mermaid
 flowchart LR
     J["Joueur"]
-
+    A["Adm
     subgraph System ["Les Aventuriers de l'UTBM"]
+        UC0(["Rejoindre une partie"])
+
         UC1(["Choisir un role unique"])
         UC2(["Initialiser sa main : missions de depart"])
         UC3(["Piocher des cartes Badge"])
@@ -24,14 +26,24 @@ flowchart LR
         UC5a(["Selectionner les missions conservees"])
         UC6(["Consulter le plateau et son score"])
         UC_VAL(["Valider les regles du coup"])
-    end
+        UC_CREA(["Creer un jeu"])
+        UC_START(["Demarrer une partie"])
+        UC_SAVE(["Sauvegarder un jeu"])
+    endin"]
 
+    A -->|"specialise"| J
+
+    J --> UC0
     J --> UC1
     J --> UC2
     J --> UC3
     J --> UC4
     J --> UC5
     J --> UC6
+
+    A --> UC_CREA
+    A --> UC_START
+    A --> UC_SAVE
 
     UC3a -->|"specialise"| UC3
     UC3b -->|"specialise"| UC3
