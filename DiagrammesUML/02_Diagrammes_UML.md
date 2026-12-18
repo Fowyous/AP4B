@@ -3,10 +3,6 @@
 
 # Diagrammes UML — Les Aventuriers de l'UTBM
 
-> **Astuce VS Code :** Ouvre l'apercu Markdown (`Ctrl + Shift + V` ou icone *Open Preview to the Side* en haut a droite) pour visualiser les 4 diagrammes avec l'extension **Mermaid Preview** et les exporter directement en **PNG / SVG** pour ton rapport PDF.
-
----
-
 ## 1. Diagramme de Cas d'Utilisation
 
 ```mermaid
