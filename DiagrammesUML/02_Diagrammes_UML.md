@@ -8,8 +8,9 @@
 ```mermaid
 flowchart LR
     J["Joueur"]
-    A["Adm
-    subgraph System ["Les Aventuriers de l'UTBM"]
+    A["Admin"]
+
+    subgraph System ["Les Aventuriers"]
         UC0(["Rejoindre une partie"])
 
         UC1(["Choisir un role unique"])
@@ -25,7 +26,7 @@ flowchart LR
         UC_CREA(["Creer un jeu"])
         UC_START(["Demarrer une partie"])
         UC_SAVE(["Sauvegarder un jeu"])
-    endin"]
+    end
 
     A -->|"specialise"| J
 
@@ -47,6 +48,7 @@ flowchart LR
     UC4 -.->|" include "| UC_VAL
     UC3 -.->|" include "| UC_VAL
     UC5 -.->|" include "| UC5a
+
 ```
 
 ---
