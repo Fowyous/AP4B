@@ -15,6 +15,7 @@ public class MenuPrincipal {
 	private final Text textPrincipal;
 	private final Button commencer;
 	private final Button reprendre;
+	private final Button parametres;
 	
 	public MenuPrincipal() {
 		textPrincipal = new Text(100, 100, "AP4B");
@@ -23,8 +24,9 @@ public class MenuPrincipal {
 		
 		commencer = new Button("Commencer");
 		reprendre = new Button("Reprendre");
+		parametres = new Button("parametres");
 		
-        for (Button button : new Button[]{commencer, reprendre}) {
+        for (Button button : new Button[]{commencer, reprendre, parametres}) {
             button.prefWidthProperty().bind(root.widthProperty().multiply(0.20));
             button.prefHeightProperty().bind(root.heightProperty().multiply(0.10));
 
@@ -33,7 +35,7 @@ public class MenuPrincipal {
                             root.heightProperty().multiply(0.035)));
         }
         
-		HBox boutonLigne = new HBox(150, commencer, reprendre);
+		HBox boutonLigne = new HBox(150, commencer, reprendre, parametres);
 		boutonLigne.setAlignment(Pos.CENTER);
 		
 		boutonLigne.spacingProperty().bind(root.widthProperty().multiply(0.10));
@@ -54,6 +56,9 @@ public class MenuPrincipal {
 		return reprendre;
 	}
 
+	public Button getBoutonParametres() {
+		return parametres;
+	}
 	public VBox getRoot() {
 		return root;
 	}

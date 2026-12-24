@@ -4,6 +4,7 @@
 package com.utbm.AP4Bproj;
 
 import com.utbm.AP4Bproj.controller.MenuPrincipalController;
+import com.utbm.AP4Bproj.controller.NavigateurScene;
 import com.utbm.AP4Bproj.view.MenuPrincipal;
 
 import javafx.application.Application;
@@ -18,15 +19,14 @@ public class Main extends Application{
 	@Override
 	public void start(Stage stage) throws Exception {
 		MenuPrincipal view = new MenuPrincipal();
-		new MenuPrincipalController(view);
-		
-		stage.setTitle("Aventurier AP4B");
-		stage.setWidth(800);
-		stage.setHeight(600);
-		
 		Scene scene = new Scene(view.getRoot());
 		scene.setFill(Color.LIGHTBLUE);
 		
+		NavigateurScene navigateur = new NavigateurScene(scene);
+		new MenuPrincipalController(view, navigateur);
+		stage.setTitle("Aventurier AP4B");
+		stage.setWidth(800);
+		stage.setHeight(600);
 		stage.setScene(scene);
 		stage.show();
 }
