@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.utbm.AP4Bproj.model.Joueur;
 import com.utbm.AP4Bproj.model.Type;
 import com.utbm.AP4Bproj.reseau.Serveur;
+import com.utbm.AP4Bproj.view.LobbyView;
 import com.utbm.AP4Bproj.view.MenuPrincipal;
 import com.utbm.AP4Bproj.view.SelectionRoleView;
 
@@ -45,11 +46,14 @@ public class SelectionRoleController {
 			
 			try {
 				Serveur serveur = new Serveur(admin);
+				LobbyView view = new LobbyView(serveur.getCodePartie());
+				new LobbyController(view, navigateur);
+				navigateur.afficher(view.getRoot());
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-			//TODO: aller vers le menu d'attente que les autres joueurs joignent
 		}
+		//TODO:faire le else. Le menu pour quelqu'un quand il joigne. Il aura des boutons grisé car il y aura des roles déja prise.
 	}
 
 	private void onRetour() {
