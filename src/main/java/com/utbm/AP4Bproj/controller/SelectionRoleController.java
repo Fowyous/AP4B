@@ -1,6 +1,10 @@
 package com.utbm.AP4Bproj.controller;
 
+import java.io.IOException;
+
+import com.utbm.AP4Bproj.model.Joueur;
 import com.utbm.AP4Bproj.model.Type;
+import com.utbm.AP4Bproj.reseau.Serveur;
 import com.utbm.AP4Bproj.view.MenuPrincipal;
 import com.utbm.AP4Bproj.view.SelectionRoleView;
 
@@ -32,7 +36,20 @@ public class SelectionRoleController {
 	}
 	
 	private void onChoixRole(Type type) {
-		//TODO:implementer
+		if (isStart) {
+			String nomUtilisateur = view.getChampNomUtilisateur().getText().trim();
+			if (nomUtilisateur.isEmpty()) {
+				return;
+			}
+			Joueur admin = new Joueur(nomUtilisateur,type, true);
+			
+			try {
+				Serveur serveur = new Serveur(admin);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+			//TODO: aller vers le menu d'attente que les autres joueurs joignent
+		}
 	}
 
 	private void onRetour() {

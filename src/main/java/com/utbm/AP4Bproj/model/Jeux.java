@@ -303,4 +303,7 @@ public class Jeux implements Serializable {
 	public List<Coup> getHistoriqueJeux() {
 		return historiqueJeux;
 	}
+	public void ajoutJoueur(Joueur joueur) {
+		this.joueurs.add(joueur);
+	}
 }

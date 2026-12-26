@@ -5,6 +5,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
@@ -25,12 +26,16 @@ public class SelectionRoleView {
 	private final Button agentEntretien;
 	private final Button retour;
 	private final Text textPrincipal;
-
+	private final TextField champNomUtilisateur;
+	
 	public SelectionRoleView() {
 		textPrincipal = new Text(100, 100, "Choix Role");
 		textPrincipal.setFont(new Font(28));
 		textPrincipal.setFill(Color.DARKSLATEBLUE);
 
+		champNomUtilisateur = new TextField();
+		champNomUtilisateur.setPromptText("Choisir votre nom d'utilisateur");
+		
 		etudiant  = creerBouton("/icons/backpack.png");
 		chercheur = creerBouton("/icons/flask.png");
 		professeur= creerBouton("/icons/book.png");
@@ -45,6 +50,8 @@ public class SelectionRoleView {
 		retourLigne.setPadding(new Insets(15));
 		HBox titreLigne = new HBox(textPrincipal);
 		titreLigne.setAlignment(Pos.CENTER);
+		HBox nomLigne = new HBox(champNomUtilisateur);
+		nomLigne.setAlignment(Pos.CENTER);
 		
 		retour.prefWidthProperty().bind(root.widthProperty().multiply(0.12));
 		retour.prefHeightProperty().bind(root.heightProperty().multiply(0.07));
@@ -52,6 +59,8 @@ public class SelectionRoleView {
 				Bindings.format("-fx-font-size: %.1fpx;",
                         root.heightProperty().multiply(0.025))
 				);
+		champNomUtilisateur.prefWidthProperty().bind(root.widthProperty().multiply(0.30));
+		champNomUtilisateur.styleProperty().bind(Bindings.format("-fx-font-size : %.1fpx", root.heightProperty().multiply(0.025)));
 		
 		HBox boutonLigne = new HBox(150, etudiant, professeur, chercheur, entreprise, securite, agentEntretien);
 		boutonLigne.setAlignment(Pos.CENTER);
@@ -69,7 +78,7 @@ public class SelectionRoleView {
         }
         StackPane centre = new StackPane(boutonLigne);
         VBox.setVgrow(centre, Priority.ALWAYS);
-        root.getChildren().addAll(retourLigne, titreLigne, centre);
+        root.getChildren().addAll(retourLigne, titreLigne, nomLigne, centre);
         
         root.heightProperty().addListener((obs, oldH, newH) ->
         textPrincipal.setFont(Font.font(newH.doubleValue() * 0.05)));
@@ -87,6 +96,9 @@ public class SelectionRoleView {
 	    return b;
 	}
 	
+	public TextField getChampNomUtilisateur() {
+		return champNomUtilisateur;
+	}
 	public Button getBoutonEtudiant() {
 		return etudiant;
 	}

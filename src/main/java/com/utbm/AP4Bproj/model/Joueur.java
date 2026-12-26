@@ -14,6 +14,7 @@ public class Joueur implements Serializable {
 	public static final int PIONS_INITIAUX = 20;
 
 	private int id;
+	private static int nextId = 0;//l'index d'ID. Utilisé pour s'assurer que chaque joueur a un ID different
 	private String nom;
 	private Type role;
 	private boolean estAdmin;
@@ -23,12 +24,12 @@ public class Joueur implements Serializable {
 	private List<Mission> cartesMissions;
 	private List<Mission> cartesAChoisir;
 
-	public Joueur(int id, String nom, boolean estAdmin) {
-		this(id, nom, null, estAdmin);
+	public Joueur(String nom, boolean estAdmin) {
+		this(nom, null, estAdmin);
 	}
 
-	public Joueur(int id, String nom, Type role, boolean estAdmin) {
-		this.id = id;
+	public Joueur(String nom, Type role, boolean estAdmin) {
+		this.id = nextId++;
 		this.nom = nom;
 		this.role = role;
 		this.estAdmin = estAdmin;

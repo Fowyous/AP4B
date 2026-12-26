@@ -119,8 +119,7 @@ public class Serveur {
 					existant.setNom(nomClient);
 					joueurClient = existant;
 				} else {
-					int nouvelId = jeux.getJoueurs().size() + 1;
-					joueurClient = new Joueur(nouvelId, nomClient, roleClient, false);
+					joueurClient = new Joueur(nomClient, roleClient, false);
 					jeux.ajouterJoueur(joueurClient);
 				}
 			}
